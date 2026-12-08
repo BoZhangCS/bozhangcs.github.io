@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bo ZHANG (张博) — Academic Homepage</title>
+    <meta
+      name="description"
+      content="Bo Zhang, Ph.D. Candidate at Northwestern Polytechnical University. Research on privacy computing, oblivious storage, and system security."
+    />
+    <link rel="icon" href="./assets/img/study.png" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("redesign-theme");
+          var preferred =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", preferred);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="layout-shell">
+      <!-- Sticky Left Profile Sidebar -->
+      <aside class="sidebar" id="sidebar"></aside>
+
+      <!-- Right Main Content Column -->
+      <div class="main-column">
+        <header class="navbar">
+          <nav class="nav-links" aria-label="Primary">
+            <a href="#about" class="nav-link active" data-route="about">
+              <span>About</span>
+              <span class="nav-link-line"></span>
+            </a>
+            <a href="#publications" class="nav-link" data-route="publications">
+              <span>Publications</span>
+              <span class="nav-link-line"></span>
+            </a>
+            <a href="#news" class="nav-link" data-route="news">
+              <span>News</span>
+              <span class="nav-link-line"></span>
+            </a>
+            <a href="#cv" class="nav-link" data-route="cv">
+              <span>CV &amp; Service</span>
+              <span class="nav-link-line"></span>
+            </a>
+          </nav>
+
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Toggle color theme"
+            title="Toggle light / dark mode"
+          ></button>
+        </header>
+
+        <main class="main-body" id="app-view" tabindex="-1"></main>
+
+        <footer class="footer">
+          <span class="footer-copy">&copy; 2026 Bo Zhang (张博).</span>
+          <span class="footer-meta">
+            Northwestern Polytechnical University · Xi'an, China
+          </span>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
